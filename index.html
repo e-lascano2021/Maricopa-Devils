@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<style>
+
+details{
+    border-radius:6px;
+    overflow:hidden;
+}
+details[data-static="true"] summary {
+    cursor: default;
+}
+
+
+details[data-static="true"] {
+    pointer-events: none; /* disables clicking */
+}
+
+summary{
+    background:#601929;      /* Change header color */
+    color:#f3f3f3;             /* Header text color */
+    padding:16px;
+    font-size: 18px;
+    font-family: Abel;
+    list-style:none;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: left;
+    min-height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-sizing: border-box;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+summary::after{
+    content:"+";
+    float:right;
+}
+
+details[data-static="true"] summary::after{
+    display:none !important;
+}
+
+details[open] summary::after{
+    content:"–";
+}
+
+.content{
+    flex:1;
+    color:#f3f3f3; /* Change content background */
+    font-family: Lato;
+    font-size: 14px;
+    padding:10px 10px 10px 20px;
+    margin: 0 1px 1px 1px;
+    border:1px solid #d0d0d0;
+    border-radius: 0 0 6px 6px;
+    border-top:none;
+}
+
+ul{
+    margin-top:10px;
+}
+
+.accordion-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(300px,1fr));
+    gap: 20px;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.accordion-grid > details{
+    align-self:stretch;
+}
+details[open]{
+    display:grid;
+    grid-template-rows:auto 1fr;
+    height:100%;
+}
+
+details[open] .content{
+    height:100%;
+    box-sizing:border-box;
+}
+
+@media (max-width:850px){
+    .accordion-grid{
+        grid-template-columns:1fr;
+        max-width:500px;   /* adjust this value to your liking */
+        margin:0 auto;     /* centers the entire accordion */
+        width:100%;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="accordion-grid">
+
+<details>
+<summary>Tackle Football ($450)</summary>
+<div class="content">
+<p>Registration includes:</p>
+<ul>
+<li>Helmet rental</li>
+<li>Shoulder pads</li>
+<li>Practice pants</li>
+<li>Practice jersey</li>
+<li>Game pants</li>
+<li>Team, referee, and field fees</li>
+<li>Spirit package</li>
+<li>USA Football–certified coaches with background checks</li>
+<li>Certified medical personnel at every game</li>
+<li>Game jersey to keep at the end of the season</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Cheer ($450)</summary>
+<div class="content">
+<p>Registration includes:</p>
+<ul>
+<li>Cheer uniform</li>
+<li>Practices and games</li>
+<li>Pom-poms</li>
+<li>Hair bow</li>
+<li>Team and field fees</li>
+<li>Spirit package</li>
+<li>YCADA-certified coaches with completed background checks</li>
+<li>Certified medical personnel at every game</li>
+<li>Cheer uniform, pom-poms, and hair bow to keep at the end of the season</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Girls Flag Football ($250)</summary>
+<div class="content">
+<p>Registration includes:</p>
+<ul>
+<li>Jersey</li>
+<li>Shorts</li>
+<li>Flag belt and flags</li>
+<li>Team, referee, and field fees</li>
+<li>Spirit package</li>
+<li>USA Football–certified coaches with completed background checks</li>
+<li>Certified medical personnel at every game</li>
+<li>Jersey, shorts, and flag belt to keep at the end of the season</li>
+</ul>
+</div>
+</details>
+
+<details>
+<summary>Discounts & Fundraising</summary>
+<div class="content">
+<p>Registration includes:</p>
+<ul>
+<li>Sibling discounts start at $40.</li>
+<li>Group discounts are available for 6 or more players. Email coachjosejr@gmail.com for details.</li>
+<li>All discounts are applied at checkout.</li>
+<li>One mandatory fundraiser is required for each participant.</li>
+</ul>
+</div>
+</details>
+
+</div>
+<script>
+function updateAccordionMode() {
+    const isMobile = window.innerWidth <= 850;
+    const details = document.querySelectorAll("details");
+
+    if (isMobile) {
+
+        // MOBILE: start collapsed
+        details.forEach((d, index) => {
+            d.removeAttribute("data-static");
+
+            if (index === 0) {
+                d.setAttribute("open", "");
+            } else {
+                d.removeAttribute("open");
+            }
+        });
+
+    } else {
+
+        // DESKTOP: force all open
+        details.forEach(d => {
+            d.setAttribute("open", "");
+            d.setAttribute("data-static", "true");
+        });
+    }
+}
+
+/* ONE GLOBAL CLICK HANDLER (no stacking, no cloning, no bugs) */
+document.addEventListener("toggle", function (e) {
+    const target = e.target;
+    if (target.tagName !== "DETAILS") return;
+
+    const isMobile = window.innerWidth <= 850;
+    if (!isMobile) return;
+
+    if (target.open) {
+        document.querySelectorAll("details").forEach(d => {
+            if (d !== target) d.removeAttribute("open");
+        });
+    }
+}, true);
+
+window.addEventListener("load", updateAccordionMode);
+window.addEventListener("resize", updateAccordionMode);
+</script>
+</body>
+</html>
